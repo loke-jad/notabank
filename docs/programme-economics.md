@@ -215,3 +215,37 @@ economics cannot close without them.)
   whether the five rate inputs above can produce it.
 
 Until those exist, this file is a map of the negotiation, not a model.
+
+## Alignment with Hearth — the product/business side (added 2026-11-28)
+
+Hearth is the product and business scaffold, built by Grok (zee) in the
+ububoz distrobox on pushya: `/home/loke/projects/hearth` (local only, no
+remote). Its planning numbers govern the economics below — all of them
+`*vague*` planning numbers in Hearth `docs/BUSINESS.md` §2 and §7, not
+offers:
+
+- Setup $900 ordinary / $400 founding (first five households, in
+  exchange for a publishable note). Care $90/mo ordinary / $60/mo
+  founding for 12 months. Hardware pass-through at the week's vendor
+  quote, no markup in year one: 64GB Desk ~$2,200–$2,800 complete,
+  128GB ~$3,500–$4,200, Jetson Orin Nano Super kit ~$250 before audio
+  parts, UPS ~$80–$120.
+- **Financed: hardware line only.** 15% down, 36-month closed-end
+  installment, no fee and no rate markup in v1. Care is never financed.
+- **No warehousing consumer paper in year one** (Hearth §4). If Column
+  Bank prefers to sell loans onward under loan purchase, that is their
+  balance sheet.
+- **Servicing: Column Bank**, or whoever the program agreement names.
+- **Goals that bind this file:** G5 (90 days) — Column Bank
+  commercial-account application submitted and the lending conversation
+  opened in the same application; H6 (180 days) — lending decision
+  recorded, either the program is signed or Foundry writes "pay-in-full
+  through the rest of the year." If H6 lands on pay-in-full, marketing
+  removes every draft sentence about loans — and that is a success. The
+  product does not depend on the loan.
+- **Gates warning:** Hearth `docs/GATES.md` marks every gate "Closed"
+  with no date recorded — including C1 (signed loan program) and C2
+  (counsel review). Those read as scaffold defaults, not evidence. C1
+  is definitely NOT open: there is no signed program. Until C1 and C2
+  genuinely open with dated evidence, the only price sentence in public
+  is pay-in-full.

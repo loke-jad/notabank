@@ -30,26 +30,27 @@ https://github.com/loke-jad/notabank):
 ## The facts your business plan has to answer for Column Bank
 
 Column Bank expects a business with customers/audience first, and the
-diligence pack before anything else. Your plan is the input to:
+diligence pack before anything else. Most of these are now answered in
+Hearth (`/home/loke/projects/hearth/docs/BUSINESS.md` — read it, don't
+re-derive them):
 
-1. **Audience / distribution** — who are the first customers, where
-   do they come from, how many, how fast. (Volume forecast drives the
-   Program Reserve: balance must exceed rolling 60-day ACH debit
-   volume.)
-2. **Package pricing, all-in per tier** — high (AMD Strix Halo 128GB),
-   mid (Jetson Orin ~32GB), low (Pi 5 16GB), BYOB, open source. The
-   loan amounts come from these prices.
-3. **Funding split** — retention, forward flow, or Day 1 Line? What
-   does JaD offer Column Bank in return? Warehouse ($5m+) is out of
-   reach at start.
-4. **Who services and collects** — in-house or named third party, and
-   at what cost. This feeds the rate.
-5. **What rate the product needs** to be viable for regular people —
-   and whether funding cost + risk + servicing + Column Bank's cut can
-   produce it. Rates are negotiated per programme, unpublished.
-6. **Timeline** — no lending-programme timeline is published anywhere;
-   the 90–120 day figure in Column Bank's docs is for custom *cards*,
-   not lending. Do not quote it as the lending timeline.
+1. **Audience / distribution** — answered: five founding households,
+   then 20 by 28 Nov 2027 only if the first five were calm
+   (Hearth `docs/GOALS.md`). Ten fit conversations in the first 90 days.
+2. **Package pricing, all-in per tier** — answered as `*vague*`
+   planning numbers: setup $900 / $400 founding, care $90 / $60 founding
+   12 mo, hardware 64GB ~$2,200–$2,800, 128GB ~$3,500–$4,200, Orin Nano
+   Super kit ~$250, UPS ~$80–$120. Financed = hardware line only.
+3. **Funding split** — still open: retention, forward flow, or Day 1
+   Line? No warehousing in year one (Hearth §4).
+4. **Who services and collects** — answered: Column Bank, or whoever
+   the program agreement names. Not JaD.
+5. **What rate the product needs** — answered in shape: no fee, no rate
+   markup in v1. The rate is whatever Column Bank's disclosure produces
+   for that applicant.
+6. **Timeline** — answered as goals, not promises: G5 (90 days)
+   commercial-account application + lending conversation opened; H6
+   (180 days) lending decision recorded or pay-in-full written.
 
 ## Open questions (shared)
 
@@ -62,6 +63,8 @@ diligence pack before anything else. Your plan is the input to:
   already owns the high-end unit, no financing.
 - Who furnishes to credit bureaus; adverse-action letterhead/process.
 - State-specific legal advice still needed before any application.
+  Hearth gate C2: counsel must say whether a California Financing Law
+  license is needed or the bank partnership covers it.
 
 ## Ground rules (Loke's)
 
@@ -72,8 +75,10 @@ Placeholders stay placeholders.
 
 ## Where the plan lives
 
-As of 2026-11-28, no business-plan file exists on pushya's disk yet;
-the plan lives in Grok Bot's app session for now. When it exists as a
-file, put it where the repo can see it and tell Dexa — the diligence
-pack (L2 financials/forecast) and the reserve estimate both depend
-on it.
+CORRECTION (2026-11-28): the plan DOES exist as files — Hearth,
+`/home/loke/projects/hearth` on pushya (git repo, local only, no
+remote), scaffolded by Grok in the ububoz distrobox. Dexa's earlier
+"no business-plan file on pushya" was wrong: Dexa searched for the
+wrong names and missed it. Hearth is the product/business side;
+Notabank (this repo) is the financing side. Hearth's
+`docs/BUSINESS.md` §4 is the authority for the loan shape.

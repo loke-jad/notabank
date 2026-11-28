@@ -34,6 +34,18 @@ file stays the live list.
   Documents endpoints enumerated, card-programs guide read in full). Still
   open: API behaviour under load, webhook event count, direct FDIC query,
   live Column Bank contact (none — no form submitted, no accounts created).
+- [ ] HEARTH ALIGNMENT (2026-11-28): Hearth is the product/business side
+  (`/home/loke/projects/hearth` on pushya, Grok's scaffold). Notabank
+  financing follows Hearth `docs/BUSINESS.md` §4: hardware line only,
+  15% down, 36-month closed-end, no fee/markup, servicing by Column Bank,
+  care separate, California-only year one. Borrower flow + programme
+  economics already carry alignment sections; handoff note corrected.
+- [ ] GATES WARNING: Hearth `docs/GATES.md` marks every gate "Closed" with
+  no date — including C1 (signed loan program). Treat as scaffold defaults,
+  not evidence. C1 is NOT open. Flag to Loke/Grok: record real gate
+  evidence with dates, or the table will mislead anyone who reads it.
+- [ ] Reconcile Hearth's offer shape (Desk + Room + server + care) with
+  Notabank's tier framing (high/mid/low/BYOB/open source). Loke/Grok call.
 - [ ] Product: define the three packages + BYOB + open-source option — what's in
   each box, what JaD sets up, what support is included, all-in price per tier.
   Ultra tier is a placeholder only (made-up $15k / one-week numbers, 2026-11-28)

@@ -48,6 +48,38 @@ they have their own sovereign digital AI. Packages:
   and NOT decisions. Do not quote $15k or a week as fact. Same for the
   customer: see §2, First customer.
 
+### Hearth — the product side (corrects the earlier Grok check-in)
+
+Hearth is the real product and business scaffold, built by Grok (zee)
+in the ububoz distrobox on pushya: `/home/loke/projects/hearth` (git
+repo, local only, no remote). Dexa's earlier "no business-plan file on
+pushya" was wrong — Dexa searched for the wrong names and missed it.
+Hearth is the product/business side; Notabank (this repo) is the
+financing side. Hearth's `docs/BUSINESS.md` §4 is the authority for
+the loan shape, and it changes the financing design:
+
+- The offer: Hearth Desk (AMD Strix Halo computer in the house),
+  Hearth Room (Jetson Orin Nano Super, voice/presence), personal
+  server VM, private wire, Shelf, Voice card, Workshop, Care.
+- Financed: hardware line ONLY. 15% down, 36-month closed-end
+  installment, no fee and no rate markup in v1. Care is never financed.
+- Servicing: Column Bank, or whoever the program agreement names.
+- Real planning numbers live in Hearth (`*vague*` tagged): setup $900
+  / $400 founding (first five), care $90 / $60 founding 12 mo,
+  hardware 64GB ~$2,200–$2,800, 128GB ~$3,500–$4,200.
+- California only in year one. No warehousing consumer paper in year
+  one. No "financing available" in public until gates C1–C4 genuinely
+  open with dated evidence.
+- **Gates warning:** Hearth `docs/GATES.md` marks EVERY gate "Closed"
+  with no date recorded — including C1 (signed loan program) and C2
+  (counsel review). Those read as scaffold defaults, not evidence. C1
+  is definitely NOT open: there is no signed program. Do not treat any
+  Hearth gate as open until dated evidence exists.
+- Open mismatch: Hearth's offer shape (Desk + Room + server + care)
+  vs Notabank's tier framing (high/mid/low/BYOB/open source) are two
+  framings of the same product, not yet reconciled. Loke/Grok to settle;
+  do not silently merge them.
+
 Financing: through Column, so the rates are reasonable. Rates are NOT automatic
 — no published Column pricing; programme pricing/fees are negotiated per
 programme, from funding cost + credit risk + servicing + Column's cut.
@@ -140,14 +172,16 @@ From the Loan Origination / Going Live docs (full detail in research file):
   all negotiated, none with published pricing/minimums/timeline). Gaps in its
   §9: some pages snippet-only after an upstream 429; some endpoint paths and
   error/rate-limit docs unverified — verify against the OpenAPI spec before coding.
-- 2026-11-28: Grok check-in (Dexa, via pushya): Grok Bot (zee) — the Grok
-  desktop app — is running on pushya since 11:27, and Grok CLI processes are
-  running too. But there is NO business-plan file and NO Notabank work on
-  pushya's disk yet; the jad-rag "business plan" hits are just example RAG
-  queries. Ardra (Grok's seat host) refused Dexa's key. So the business-plan
-  side lives in Grok Bot's app session for now, not in files Dexa can read.
-  Dexa left a handoff note for Grok in `docs/handoff-to-grok.md` with what
-  the financing side needs from the business plan.
+- 2026-11-28: Grok check-in, CORRECTED (Dexa, via pushya): Grok (zee)
+  runs in the ububoz distrobox on pushya (Up 8 days, ubuntu:rolling;
+  confirmed the box exists and is up). The business plan DOES exist as
+  files — Hearth, `/home/loke/projects/hearth` (see §2). Dexa's first
+  check-in was wrong on both counts (mistook the Grok Bot desktop app
+  for the Grok instance, and searched the wrong names so missed Hearth).
+  Ardra (Grok's seat host) still refused Dexa's key; that part stands.
+  Notabank docs aligned to Hearth BUSINESS §4 the same day
+  (borrower-flow + programme-economics alignment sections, handoff
+  note corrected).
 - 2026-11-28: Financing-side build commissioned (Loke): borrower flow,
   diligence-pack inventory, compliance-programme outline, programme economics,
   sandbox client skeleton (dry-run only, no keys, no live calls, no accounts),

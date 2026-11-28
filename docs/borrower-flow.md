@@ -328,3 +328,45 @@ before building handlers — do not assume the third-party count of
 - No promise of approval, no promised rate, no promised timeline.
 - No first-customer name, no price. First financed customer is
   undecided; package pricing is to be decided.
+
+## Alignment with Hearth — the product/business side (added 2026-11-28)
+
+Hearth is the product and business scaffold, built by Grok (zee) in the
+ububoz distrobox on pushya: `/home/loke/projects/hearth` (local only, no
+remote). It is the authority for the product side. Where this document
+and Hearth disagree, Hearth governs — the following deltas supersede
+the matching lines above:
+
+- **Financed scope: hardware line ONLY** (Hearth `docs/BUSINESS.md` §4,
+  Phase 2). Not the all-in package price. Setup and care are never
+  financed. The "financed amount is the package price, all-in" line in
+  Step 0 above is wrong and is superseded by this section.
+- **Down payment 15%**, invoiced by JaD first (or full price if the
+  borrower declines financing). The loan application goes to Column Bank
+  only after the down-payment invoice. Never order hardware on an
+  unfunded application.
+- **Closed-end installment, 36 months.** Not revolving, not a card.
+- **No fee, no rate markup in v1.** JaD takes no fee on the loan and
+  does not mark up the rate.
+- **Servicing: Column Bank**, or whoever the program agreement names.
+  The "JaD services the loan" line in the shape paragraph above is
+  superseded — JaD does not service in the Hearth plan.
+- **Care is separate**: month-to-month ACH, starts at install, never
+  inside the loan.
+- **California only in year one.** Out-of-state customers buy the
+  computer themselves and hire JaD for setup and care.
+- **Speech rules (Hearth gates C1–C4):** until the program is signed
+  and counsel has reviewed the ad, the only price sentence in public is
+  pay-in-full. Never publish "financing available" before gate C opens.
+  The rate on any page is the rate in that applicant's Column Bank
+  disclosure — never a teaser rate.
+- **KYC and credit decisions are Column Bank's.** JaD keeps customer
+  name, invoice, program application id, and funded amount only. No
+  shadow copy of a full credit file on the fleet.
+- **The Desk never calls Column Bank.** No bank SDK on the customer's
+  machine. Billing runs from JaD's books.
+- **Pricing lives in Hearth** (`docs/BUSINESS.md` §2, §7 — all
+  `*vague*` planning numbers): setup $900 ordinary / $400 founding
+  (first five households), care $90/mo ordinary / $60/mo founding for
+  12 months, hardware 64GB Desk ~$2,200–$2,800, 128GB ~$3,500–$4,200,
+  Jetson Orin Nano Super kit ~$250 before audio parts, UPS ~$80–$120.
