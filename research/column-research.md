@@ -647,13 +647,179 @@ Open product questions Column's docs do not answer (ask Column / counsel):
 | 175 webhook event types; 306 docs pages | Third-party report card (peterlohmann.com, Nov 2026); not counted from Column directly. |
 | Column asset size, headcount, volume claims ("trillions per year", "fifth-largest payments originator") | Homepage read 2026-11-28 states **$4.5T+ annual transaction volume** directly (Column-published marketing figure, see §10). Still marketing, not audited — but no longer third-party-only. |
 
-## 10. Sources — every page used, checked 2026-11-28
+## 10. Verification addendum — 2026-11-28 18:07–18:12 UTC (OpenAPI v1.4 + re-fetched pages)
+
+Added after the first sweep, closing the two gaps flagged in the side-chat
+delivery: the OpenAPI spec was never downloaded, and three pages were
+snippet-only after Column rate-limited the sweep (429). Both are closed
+below. Nothing here submits the contact form or creates an account.
+
+### 10.1 OpenAPI spec — read live
+
+Source: https://docs.column.com/openapi.json (linked from
+https://docs.column.com/ as "OpenAPI spec" / JSON), read 2026-11-28
+18:07 UTC. OpenAPI 3.0.3, `info.version` **1.4** (the third-party report
+card cited v1.3, Aug 2026 — the live spec has moved on), server
+`https://api.column.com/`, auth BasicAuth. 24,099 lines as fetched.
+
+### 10.2 Lending endpoints — all verified against the spec
+
+Base: `https://api.column.com`. Every endpoint below was read in the
+spec itself (method + path + operationId), not inferred from the docs
+index. This replaces the "paths not asserted" flag in §9.
+
+| Method + path | Operation | Notes |
+|---|---|---|
+| `GET /loans` | `LendingLoan_ListLoans` | Filters: `created.gt/gte/lt/lte`, `ending_before`, `entity_id`, `limit` 1–100 (default 10), `loan_program_id`, `starting_after`, `status`, `type` (`unsecured` / `secured`) |
+| `POST /loans` | `LendingLoan_CreateLoan` | `Idempotency-Key` header; body `CreateLoanRequest`; returns `Loan` |
+| `GET /loans/{loan_id}` | `LendingLoan_GetLoan` | |
+| `PATCH /loans/{loan_id}` | `LendingLoan_UpdateLoan` | Body `UpdateLoanRequest` — **this is the PATCH the first sweep could not assert; it exists** |
+| `GET /loans/{loan_id}/history` | `LendingLoan_GetLoanHistory` | Daily summary history |
+| `POST /loans/{loan_id}/apply_collateral` | `LendingPayments_ApplyLoanCollateral` | Applies locked collateral to principal of a secured loan; returns `LoanPayment` |
+| `POST /loans/{loan_id}/sales` | `LendingSale_CreateSale` | Body `CreateLoanSaleRequest` (`amount` or `percentage`, not both) |
+| `GET /loans/disbursements` | `LendingDisbursements_ListDisbursements` | Filters: `bank_account_id`, `created.*`, `ending_before`, `limit`, `loan_id`, `starting_after` |
+| `POST /loans/disbursements` | `LendingDisbursements_CreateDisbursement` | `Idempotency-Key`; body `CreateDisbursementRequest` |
+| `GET /loans/disbursements/{loan_disbursement_id}` | `LendingDisbursements_GetDisbursement` | |
+| `POST /loans/disbursements/{id}/cancel` | — | Cancel a disbursement |
+| `POST /loans/disbursements/{id}/clear` | — | Release a held (`hold`) disbursement |
+| `GET /loans/payments` | `LendingPayments_ListLoanPayments` | Filters: `bank_account_id`, `created.*`, `ending_before`, `limit`, `loan_id`, `starting_after` |
+| `POST /loans/payments` | `LendingPayments_CreateLoanPayment` | `Idempotency-Key`; body `CreateLoanPaymentRequest` |
+| `GET /loans/payments/{loan_payment_id}` | `LendingPayments_GetLoanPayment` | |
+| `POST /loans/payments/{loan_payment_id}/return` | `LendingPayments_ReturnLoanPayment` | |
+| `GET /loans/programs` | `LendingLoan_ListLoanPrograms` | No query params — all platform programs returned |
+| `GET /loans/programs/{loan_program_id}` | `LendingLoan_GetLoanProgram` | |
+| `PATCH /loans/programs/{loan_program_id}` | `LendingLoan_UpdateLoanProgram` | Spec itself: "It's unlikely that you will need to update a loan program. Please work with your Column team / Solution Engineer to update a loan program." |
+| `GET /loans/sales` | `LendingSale_ListSales` | Filters: `created.*`, `ending_before`, `limit`, `loan_id`, `starting_after` |
+| `GET /loans/sales/{loan_sale_id}` | `LendingSale_GetSale` | |
+| `GET /loans/sales/summaries/available` | `LendingSale_GetDailyLoansAvailableForSale` | `date` (YYYY-MM-DD, else latest report), `expand=loans`; data updated daily after `loan_daily_summary` reports |
+| `GET /loans/sales/summaries/sold` | `LendingSale_GetDailySoldLoans` | Same params as available |
+
+### 10.3 `CreateLoanRequest` — required fields (the $5k call, nailed down)
+
+From `#/components/schemas/CreateLoanRequest` in the spec. **Required:
+`entity_id`, `max_principal_balance`, `currency`, `is_revolving`.**
+`maturity_date` is required if the loan is **not** revolving.
+`type` defaults to `unsecured`. `interest_config_id` **or** inline
+`interest_config` (one, not both); neither → the loan program's default
+interest config. `loan_program_id` optional → platform default program.
+`max_principal_balance` is in cents and acts as a credit limit —
+disbursements fail if principal would exceed it. So the $5k loan is:
+
+```
+POST https://api.column.com/loans
+{ "entity_id": "<borrower entity>", "max_principal_balance": 500000,
+  "currency": "USD", "is_revolving": false, "maturity_date": "YYYY-MM-DD" }
+POST https://api.column.com/loans/disbursements
+{ "amount": 500000, "currency": "USD", "loan_id": "<loan_id>",
+  "bank_account_id": "<borrower Column bank account>" }
+```
+
+Optional knobs worth knowing before coding: `allow_overpayment`
+(blocks payments that would drive principal below $0 if false),
+`auto_sell`, `retained_by_column` (retained loans can't be purchased by
+your platform), `seasoning_days` / `is_business_seasoning_days`,
+`collateral_bank_account_id` (secured loans only — see §10.5).
+
+### 10.4 Idempotency + errors — what Column itself documents
+
+- **Idempotency: confirmed in Column's own spec.** `Idempotency-Key`
+  header on every lending POST (loans, disbursements, payments, sales,
+  apply_collateral). Max 255 chars, case-sensitive, ASCII printable
+  only (codes 32–126); "Column reserves the right to expire idempotency
+  keys after 30 days." The spec marks it `required: false` — send one
+  anyway on every money-moving call. This upgrades the third-party
+  "double-send protection proven live" claim to Column-documented.
+- **Errors: body shape confirmed.** Every lending endpoint lists only
+  `200` / `400` / `401` / `404`, all errors `$ref`
+  `#/components/responses/ErrorResponse` = `{code: integer, message:
+  string, type: string}`. Your code reads the body's `code`, not just
+  the HTTP status — consistent with, but now verified independently of,
+  the third-party criticism.
+- **Rate limits: still not documented.** Full-text search of the spec
+  for "rate limit" returned nothing; no `429` appears in any endpoint's
+  responses. Column's docs also have no rate-limit page (checked in the
+  first sweep). Do not build retry/backoff logic assuming a documented
+  429 — ask Column, or observe sandbox behaviour, before deciding.
+
+### 10.5 Cross-check against the Notabank product plan (Loke, 2026-11-28)
+
+Recorded in repo `SOURCE_OF_TRUTH.md` §2/§7 + `TODO.md`, commit
+71d40ae, synced to vivo. Two plan points check out against the spec,
+one needs a Column question:
+
+- **Disbursement flow — matches the spec.** Plan: disbursement lands
+  in the borrower's Column bank account, then the borrower pays JaD
+  via ACH/wire. Spec: `POST /loans/disbursements` takes
+  `bank_account_id` **or** `account_number_id`; ACH and wire are
+  standard Column transfer endpoints. No contradiction.
+- **Loans default unsecured — matches the spec.** Plan says loans
+  default to unsecured; spec: `CreateLoanRequest.type` defaults to
+  `unsecured`. Secured-against-hardware is undecided in the plan.
+- **Flag — secured model may not fit hardware.** The spec's secured
+  loan is collateralised by a **bank account**
+  (`collateral_bank_account_id` — "The bank account that collateralizes
+  a secured loan"), i.e. cash in an account, and `apply_collateral`
+  applies *locked collateral* to principal. Nothing in the spec
+  describes a physical device as collateral. If Notabank wants loans
+  secured against the hardware itself, ask Column whether that maps to
+  their secured-loan model at all — do not assume it does. Repossession
+  process is still an open plan question either way.
+
+### 10.6 Pages re-fetched in full (429 cleared)
+
+- **https://column.com/** — full text read 2026-11-28 18:11 UTC.
+  Title now "The platform bank built for scale". "Move, hold, and lend
+  the dollar at scale." "The only nationally chartered bank designed to
+  help you build and fund new financial products." Stats, Column's own
+  words: **$4.5T+ annual transaction volume**, **99.999% uptime**,
+  **No. 1 issuer of real-time payments in the US**, **$100B+
+  international payments processed annually**. Lending section: "Expand
+  your program nationally with credit origination, warehouse, and
+  forward flow facilities. Grow originations faster with dedicated
+  Column funding from day one." Live curl example confirms
+  `POST /loans` form-encoded with `is_revolving=true`,
+  `maturity_date`, `max_principal_balance=75000000`.
+- **https://column.com/debt-financing/** — full text read 2026-11-28
+  18:12 UTC. Matches the snippets, plus: "Fund same-day" (reduce
+  working capital needs with integrations that can fund as frequently
+  as same day). Day 1 Line: "We can support your very first loan. Get
+  a commitment fast to launch your lending program." Warehouse:
+  committed, typically non-recourse, competitive rates, custom terms —
+  for established track record + meaningful outstanding balance. Page
+  carries an "Announcing four new products" banner; the infrastructure
+  list now also names stablecoins, global banking and multicurrency —
+  outside this sweep's scope, noted only.
+- **https://docs.column.com/guides/kyc-kyb** — full text read
+  2026-11-28 18:12 UTC. "Column customers are responsible for
+  conducting KYC/KYB processes for entity identity verification. You
+  must verify every entity in your platform before any bank accounts,
+  loans, or transfers are created for them. Column will conduct
+  periodic due diligence on your KYC/KYB processes based on compliance
+  policies agreed upon together." Minimums: BSA/AML, Customer
+  Identification Program, OFAC checks (Column can help draft the
+  policies); an overview of customer application/onboarding; KYB on
+  your own business by Column.
+
+### 10.7 What is still unverified after this addendum
+
+- Rate limits / 429 behaviour (see §10.4) — not in Column's docs or
+  spec; needs a Column answer or sandbox observation.
+- `https://docs.column.com/guides/card-programs` full text — still
+  only the earlier search-result text, summarised in §6.4.
+- Documents API endpoints — found via search only, not enumerated
+  against the spec (spec does contain a Documents section; not checked
+  in this addendum).
+- OCC charter / FDIC certificate numbers — still third-party only.
+- The 175 webhook event types / 306 docs pages counts — still
+  third-party counts, not re-counted from Column directly.
+
+## 11. Sources — every page used, checked 2026-11-28
 
 ### column.com (marketing + legal)
 
-- https://column.com/ (homepage — snippet only; direct open rate-limited)
+- https://column.com/ (homepage — read in full 2026-11-28 18:11 UTC; see §10.6)
 - https://column.com/loan-origination (read)
-- https://column.com/debt-financing/ (snippet only; direct open rate-limited)
+- https://column.com/debt-financing/ (read in full 2026-11-28 18:12 UTC; see §10.6)
 - https://column.com/card-issuing/ (snippet only)
 - https://column.com/card-programs/ (snippet only)
 - https://column.com/blog/credit-at-column/ (snippet only; published 2025-10-03)
@@ -674,7 +840,7 @@ Open product questions Column's docs do not answer (ask Column / counsel):
 - https://docs.column.com/guides/bank-accounts (read)
 - https://docs.column.com/guides/payment-origination (read)
 - https://docs.column.com/guides/card-programs (search text read; direct open rate-limited)
-- https://docs.column.com/guides/kyc-kyb (snippet only; direct open rate-limited)
+- https://docs.column.com/guides/kyc-kyb (read in full 2026-11-28 18:12 UTC; see §10.6)
 - https://docs.column.com/guides/reporting (snippet only)
 - https://docs.column.com/guides/statements (snippet only)
 - https://docs.column.com/working-with-the-api/authentication/ (read)
@@ -689,6 +855,7 @@ Open product questions Column's docs do not answer (ask Column / counsel):
 ### docs.column.com — API reference (section indexes read 2026-11-28)
 
 - https://docs.column.com/api/ (index — read; 24 sections)
+- https://docs.column.com/openapi.json — OpenAPI 3.0.3, version **1.4**, read 2026-11-28 18:07 UTC; all lending paths + `CreateLoanRequest` + error shape verified — see §10.
 - https://docs.column.com/api/lending/ (read; all 31 entries opened individually — see §7.1 for per-endpoint URLs, all under https://docs.column.com/api/lending/<slug>/)
 - https://docs.column.com/api/entity/ (read)
 - https://docs.column.com/api/bank-account/ (read)
@@ -718,7 +885,7 @@ Open product questions Column's docs do not answer (ask Column / counsel):
 
 ### Third-party (not Column; used only where labelled)
 
-- https://supergood.ai/api-report-card/column — "306 public pages, no signup wall"; sandbox keys instant; OpenAPI v1.3 Aug 2026.
+- https://supergood.ai/api-report-card/column — "306 public pages, no signup wall"; sandbox keys instant; OpenAPI v1.3 Aug 2026 (live spec is now v1.4 — see §10.1).
 - https://www.peterlohmann.com/api-grader/column — idempotency proven live; error-status and no-pinned-version criticisms; 175 event types.
 - https://www.verticalfintech.com/listings/column — intake URLs, product surface list, homepage H1.
 - https://wiki.private.law/en/column-bank — OCC 24626 / FDIC 58224; B2B-only; anchor programmes.
@@ -736,7 +903,10 @@ Open product questions Column's docs do not answer (ask Column / counsel):
 
 ---
 
-*End of research. Next step for the project (not done here): verify the
-unverified items in §9 against the OpenAPI spec and a live Column contact,
-then fill the §8 checklist in order. Do not submit the contact form or create
-accounts until Loke says so.*
+*End of research + verification addendum (§10, 2026-11-28 18:07–18:12 UTC).
+Next step for the project (not done here): resolve the remaining §10.7
+items (rate limits, Documents endpoints, card-programs full text) and a
+live Column contact, then fill the §8 checklist in order. Do not submit
+the contact form or create accounts until Loke says so. The addendum
+lives in the local copy only until synced to vivo and the public repo —
+see TODO.*

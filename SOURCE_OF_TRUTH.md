@@ -37,12 +37,11 @@ they have their own sovereign digital AI. Packages:
 - **BYOB:** bring your own box — JaD sets up the AI on hardware the person
   already owns.
 - **Open source:** an open-source option alongside the curated packages.
-- **Ultra (added 2026-11-28, per Loke):** ultra-personalized, ~a week of
-  hand-building per unit, ~$15,000. First customer for this tier is probably
-  Sheila (see §2, First customer). Most of the $15k is the week of hand work,
-  not the hardware — the price breakdown (hardware vs labor/setup/support) must
-  be explicit before she commits. A week per unit is the bottleneck: this tier
-  does not scale past Loke's own hours.
+- **Ultra (scaffolding placeholder, 2026-11-28):** ultra-personalized, ~a week
+  of hand-building per unit, ~$15,000. Loke corrected 2026-11-28: he made
+  these numbers up to fill the scaffold — the price and the week are NOT real
+  and NOT decisions. Do not quote $15k or a week as fact. Same for the
+  customer: see §2, First customer.
 
 Financing: through Column, so the rates are reasonable. Rates are NOT automatic
 — no published Column pricing; programme pricing/fees are negotiated per
@@ -58,12 +57,12 @@ problem (Column diligence reviews >20% owners; the Prosper equivalent is tracked
 by Partner Source Code and was already checked 2026-11-12). He already owns
 the high-end unit, so his own build needs no financing at all — the issue
 doesn't even arise for him.
-The first *financed* customer is probably Sheila, on the ultra-personalized
-tier (~$15k, ~a week hand-built). She still goes through the same underwriting
-as anyone else once a programme exists — no approval promised, no rate quoted.
-Flag: her laptop hunt in Nov 2026 was sub-$700 budget-unknown territory, so
-$15k is a big leap — confirm with her that she wants this and can carry the
-monthly before building anything for her.
+The first *financed* customer is UNDECIDED. Loke corrected 2026-11-28: when
+asked for a first customer he made one up (Sheila) to fill the scaffold, and
+the $15k / one-week numbers are made up too. Sheila is NOT the first customer
+and $15k is NOT the price — both are placeholders until real numbers and a
+real customer exist. Whoever it is goes through the same underwriting as
+anyone else once a programme exists — no approval promised, no rate quoted.
 
 ## 3. What Notabank is not
 

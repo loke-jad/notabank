@@ -11,15 +11,25 @@ file stays the live list.
   KYC/KYB, Card Programs full text are snippet-only (upstream 429 near the end);
   list-endpoint paths and PATCH loan path unverified against OpenAPI spec;
   errors/rate limits/idempotency only third-party claims.
+- [x] Column research gaps closed 2026-11-28 18:07–18:12 UTC — new §10 in
+  `research/column-research.md`: live OpenAPI spec is v1.4 (not v1.3); all
+  lending paths verified incl. PATCH `/loans/{loan_id}`; `CreateLoanRequest`
+  required fields nailed down; idempotency + error body confirmed from
+  Column's own spec; rate limits still undocumented (no 429 in spec);
+  homepage / debt-financing / KYC-KYB re-read in full. Secured-loan flag:
+  spec's secured model is bank-account collateral, not physical hardware —
+  ask Column before assuming hardware-secured works.
+- [ ] Sync the §10 addendum to vivo (`~/notabank`) + push to the public repo.
+  Local copy only until then.
 - [ ] Product: define the three packages + BYOB + open-source option — what's in
   each box, what JaD sets up, what support is included, all-in price per tier.
-  Plus the ultra tier: ~$15k, ~a week hand-built, price breakdown hardware vs
-  labor explicit.
+  Ultra tier is a placeholder only (made-up $15k / one-week numbers, 2026-11-28)
+  — replace with real numbers when known.
 - [ ] Product: Loke's own build as customer #1 — dogfood the high-end package
   he already owns, no purchase, no financing.
-- [ ] First financed customer: probably Sheila on the ultra tier. Confirm with
-  her first — she wants it, and the monthly works for her — before building.
-  She goes through normal underwriting once a programme exists.
+- [ ] First financed customer: UNDECIDED. (Sheila was a made-up placeholder.)
+  Real customer + real price to be decided, with normal underwriting once a
+  programme exists.
 - [ ] Decide first financed customer segment (not Loke) and price range / term.
 - [ ] Decide secured vs unsecured for the hardware loans.
 - [x] Scaffold on vivo (`~/notabank`) and verify it on vivo itself.
