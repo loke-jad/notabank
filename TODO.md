@@ -13,9 +13,13 @@ file stays the live list.
   errors/rate limits/idempotency only third-party claims.
 - [ ] Product: define the three packages + BYOB + open-source option — what's in
   each box, what JaD sets up, what support is included, all-in price per tier.
-  Confirm the high-end vendor (Asus unconfirmed — see SOURCE_OF_TRUTH §2).
-- [ ] Product: Loke's own build as customer #1 — dogfood the high-end package,
-  paid for outright, not financed through the programme.
+  Plus the ultra tier: ~$15k, ~a week hand-built, price breakdown hardware vs
+  labor explicit.
+- [ ] Product: Loke's own build as customer #1 — dogfood the high-end package
+  he already owns, no purchase, no financing.
+- [ ] First financed customer: probably Sheila on the ultra tier. Confirm with
+  her first — she wants it, and the monthly works for her — before building.
+  She goes through normal underwriting once a programme exists.
 - [ ] Decide first financed customer segment (not Loke) and price range / term.
 - [ ] Decide secured vs unsecured for the hardware loans.
 - [x] Scaffold on vivo (`~/notabank`) and verify it on vivo itself.

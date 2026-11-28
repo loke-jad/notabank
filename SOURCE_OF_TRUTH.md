@@ -27,16 +27,22 @@ fixed-monthly-payment idea to AI access.
 Hand-curated personal AI infrastructure, built and tailored for each person so
 they have their own sovereign digital AI. Packages:
 
-- **High:** Strix Halo 128GB (Ryzen AI Max+ 395, 128GB unified memory).
-  Vendor note: the 128GB Strix Halo platform is real (AMD's own Ryzen AI Halo
-  Developer Platform, ~$3,999; also Framework Desktop, GMKtec, Acemagic).
-  "Asus" as the maker is NOT confirmed — no Asus Strix Halo box surfaced in a
-  2026-11-28 search. Confirm the vendor before locking the name in.
+- **High:** AMD Strix Halo 128GB (Ryzen AI Max+ 395, 128GB unified memory).
+  Corrected 2026-11-28: AMD, not Asus. Loke already owns this unit — no new
+  purchase needed for his own build; his dogfood unit is the box he has.
+  (AMD's own Ryzen AI Halo Developer Platform is ~$3,999; also Framework
+  Desktop, GMKtec, Acemagic make 128GB Strix Halo boxes.)
 - **Mid:** Jetson Orin class, ~32GB range (e.g. AGX Orin 32GB).
 - **Low:** Raspberry Pi 5 16GB.
 - **BYOB:** bring your own box — JaD sets up the AI on hardware the person
   already owns.
 - **Open source:** an open-source option alongside the curated packages.
+- **Ultra (added 2026-11-28, per Loke):** ultra-personalized, ~a week of
+  hand-building per unit, ~$15,000. First customer for this tier is probably
+  Sheila (see §2, First customer). Most of the $15k is the week of hand work,
+  not the hardware — the price breakdown (hardware vs labor/setup/support) must
+  be explicit before she commits. A week per unit is the bottleneck: this tier
+  does not scale past Loke's own hours.
 
 Financing: through Column, so the rates are reasonable. Rates are NOT automatic
 — no published Column pricing; programme pricing/fees are negotiated per
@@ -49,8 +55,15 @@ Loke is customer #1 — as a buyer and dogfood user of his own build. NOT as a
 financed borrower through his own programme: partner = programme operator and
 borrower = programme customer, and being both is a related-party/self-dealing
 problem (Column diligence reviews >20% owners; the Prosper equivalent is tracked
-by Partner Source Code and was already checked 2026-11-12). The first *financed*
-customer has to be someone else, underwritten like anyone else.
+by Partner Source Code and was already checked 2026-11-12). He already owns
+the high-end unit, so his own build needs no financing at all — the issue
+doesn't even arise for him.
+The first *financed* customer is probably Sheila, on the ultra-personalized
+tier (~$15k, ~a week hand-built). She still goes through the same underwriting
+as anyone else once a programme exists — no approval promised, no rate quoted.
+Flag: her laptop hunt in Nov 2026 was sub-$700 budget-unknown territory, so
+$15k is a big leap — confirm with her that she wants this and can carry the
+monthly before building anything for her.
 
 ## 3. What Notabank is not
 

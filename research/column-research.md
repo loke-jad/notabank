@@ -279,17 +279,22 @@ https://column.com/debt-financing/ (snippets; direct open rate-limited).
   (linked from docs home as "OpenAPI spec" and JSON; also on GitHub with dated
   releases — v1.3 shipped August 2026 per third-party report card). Use it to
   generate type-safe SDKs, import into Postman/Insomnia, or mock locally.
-  The spec itself was not downloaded in this sweep (do not fetch via shell;
-  open the link from https://docs.column.com/ in a browser).
-- **Errors / rate limits / idempotency — NOT found in Column's own docs in
-  this sweep.** No errors page, rate-limit page, or idempotency documentation
-  was located on docs.column.com. Third-party report card (peterlohmann.com,
-  Nov 2026) claims: double-send protection via idempotency key proven live;
-  error responses "do not use the right HTTP status codes, so your code has to
-  read the body rather than trust the status"; "no API version you can pin";
-  changelog appears in irregular batches. Treat all of that as third-party,
-  unverified against Column's own docs — flag for direct verification before
-  building. **Do not build retry/idempotency logic on the third-party claim.**
+  **Verified 2026-11-28 18:07 UTC — see §10:** live spec at
+  https://docs.column.com/openapi.json is OpenAPI 3.0.3, version **1.4**
+  (newer than the v1.3 the report card cited). All lending paths, the
+  `CreateLoanRequest` required fields, idempotency and the error body shape
+  were checked against it; rate limits appear nowhere in it.
+- **Errors / rate limits / idempotency — partially resolved 2026-11-28, see
+  §10.** Idempotency is now **Column-documented, not third-party**: the
+  OpenAPI spec puts an `Idempotency-Key` header on every lending POST
+  (≤255 chars, case-sensitive, ASCII printable 32–126; Column may expire
+  keys after 30 days). Error body shape is also Column-documented:
+  `{code: integer, message: string, type: string}` on 400/401/404 — the
+  only error statuses the spec lists. **Rate limits are still not
+  documented anywhere in Column's own docs or spec** — a full-text search
+  of the spec for "rate limit" returned nothing and no 429 appears in any
+  endpoint. Do not build retry logic assuming a documented 429; ask
+  Column (or test in sandbox) what actually happens under load.
 
 ### 6.2 Sandbox & testing
 
@@ -627,20 +632,20 @@ Open product questions Column's docs do not answer (ask Column / counsel):
 | Public pricing / fee schedule | **None found** on column.com or docs.column.com. Third-party "$0.50/transaction" is unverified. |
 | Minimums (loan size, volume, reserve $) | **None published.** |
 | Programme timeline (contact → live) | **None published.** |
-| API errors, rate limits, idempotency | **Not found** in Column's own docs in this sweep. Third-party claims exist; unverified. |
+| API errors, rate limits, idempotency | **Partially resolved 2026-11-28 — see §10.** Idempotency + error body shape confirmed in Column's own OpenAPI spec (v1.4). Rate limits still **not documented** anywhere in Column's docs/spec; no 429 in the spec. |
 | No-code / dashboard loan origination | **None.** Loans are API-only; the dashboard is for management, not origination. |
-| column.com homepage (full text) | Direct open **rate-limited (429)** at end of sweep; content here is from search snippets only. |
+| column.com homepage (full text) | **Read in full 2026-11-28 18:11 UTC — see §10.** 429 cleared. |
 | https://column.com/contact/ form fields (live) | **Verified live 2026-11-28** (see §3). Form not submitted. |
-| https://column.com/debt-financing/ (full text) | Direct open **rate-limited (429)**; content from search snippets only. |
-| https://docs.column.com/guides/kyc-kyb (full text) | Direct open **rate-limited (429)**; content from search snippets only. |
+| https://column.com/debt-financing/ (full text) | **Read in full 2026-11-28 18:12 UTC — see §10.** 429 cleared. |
+| https://docs.column.com/guides/kyc-kyb (full text) | **Read in full 2026-11-28 18:12 UTC — see §10.** 429 cleared. |
 | https://docs.column.com/guides/card-programs (full text) | Direct open **rate-limited (429)**; full text already read in an earlier search result, summarised in §6.4. |
 | Guides not opened individually: Sandbox and Testing, Reporting, Roles & Permissions, API Key Safety, Bank Statements, Intro to Card Issuing, Book Transfers and Holds, Overdrafts, Two-Legged Transactions | Listed on https://docs.column.com/guides/; contents not verified in this sweep. API Key Safety was partially covered via search (permissions, transfer approvals, dashboard-only actions). |
-| Per-endpoint paths for list endpoints (loans, disbursements, payments, sales) and PATCH Update a loan | Index shows method + name; endpoint pages fetched did not display the path line. Paths **not asserted** — verify against the OpenAPI spec before coding. |
+| Per-endpoint paths for list endpoints (loans, disbursements, payments, sales) and PATCH Update a loan | **VERIFIED against OpenAPI v1.4, 2026-11-28 — see §10.** PATCH `/loans/{loan_id}` exists (`LendingLoan_UpdateLoan`). |
 | Documents API endpoints | Found via search only; not enumerated. |
 | OCC charter no. / FDIC certificate no. | From Wikipedia/third-party sources, not from Column pages read. Verify against Column's legal pages / FDIC BankFind before citing. |
-| OpenAPI spec contents | Not downloaded in this sweep. Linked from docs home; verify paths/params against it — it is the authoritative machine-readable source. |
+| OpenAPI spec contents | **Read 2026-11-28 18:07 UTC — see §10.** Live spec is OpenAPI 3.0.3, version **1.4**, server `https://api.column.com/`, BasicAuth. |
 | 175 webhook event types; 306 docs pages | Third-party report card (peterlohmann.com, Nov 2026); not counted from Column directly. |
-| Column asset size, headcount, volume claims ("trillions per year", "fifth-largest payments originator") | Marketing/third-party claims; not verified here and not needed for the programme decision. |
+| Column asset size, headcount, volume claims ("trillions per year", "fifth-largest payments originator") | Homepage read 2026-11-28 states **$4.5T+ annual transaction volume** directly (Column-published marketing figure, see §10). Still marketing, not audited — but no longer third-party-only. |
 
 ## 10. Sources — every page used, checked 2026-11-28
 
