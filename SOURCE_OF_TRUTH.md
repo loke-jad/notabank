@@ -22,6 +22,36 @@ back on track" — mainly consolidating expensive debts into one fixed monthly
 payment, and covering essential one-off costs. Notabank applies the same
 fixed-monthly-payment idea to AI access.
 
+### The product (decided 2026-11-28, per Loke)
+
+Hand-curated personal AI infrastructure, built and tailored for each person so
+they have their own sovereign digital AI. Packages:
+
+- **High:** Strix Halo 128GB (Ryzen AI Max+ 395, 128GB unified memory).
+  Vendor note: the 128GB Strix Halo platform is real (AMD's own Ryzen AI Halo
+  Developer Platform, ~$3,999; also Framework Desktop, GMKtec, Acemagic).
+  "Asus" as the maker is NOT confirmed — no Asus Strix Halo box surfaced in a
+  2026-11-28 search. Confirm the vendor before locking the name in.
+- **Mid:** Jetson Orin class, ~32GB range (e.g. AGX Orin 32GB).
+- **Low:** Raspberry Pi 5 16GB.
+- **BYOB:** bring your own box — JaD sets up the AI on hardware the person
+  already owns.
+- **Open source:** an open-source option alongside the curated packages.
+
+Financing: through Column, so the rates are reasonable. Rates are NOT automatic
+— no published Column pricing; programme pricing/fees are negotiated per
+programme, from funding cost + credit risk + servicing + Column's cut.
+"Reasonable" is a design/negotiation goal, not a property of using Column.
+
+### First customer (decided 2026-11-28, per Loke)
+
+Loke is customer #1 — as a buyer and dogfood user of his own build. NOT as a
+financed borrower through his own programme: partner = programme operator and
+borrower = programme customer, and being both is a related-party/self-dealing
+problem (Column diligence reviews >20% owners; the Prosper equivalent is tracked
+by Partner Source Code and was already checked 2026-11-12). The first *financed*
+customer has to be someone else, underwritten like anyone else.
+
 ## 3. What Notabank is not
 
 - Not a bank. No deposits, no bank charter, no direct lending by JaD.
@@ -96,9 +126,16 @@ From the Loan Origination / Going Live docs (full detail in research file):
 
 ## 7. Open questions
 
-- What exactly is financed first: device, subscription, setup service, or all three?
-  What price range and term? ($5k used as an example loan size, not a decision.)
-- Who is the first customer segment, and where do they come from?
+- Package pricing: what does each tier cost, all-in (hardware + setup + support)?
+  What price range and term for the financing? ($5k used as an example loan size,
+  not a decision.)
+- Secured vs unsecured: loans default to unsecured in Column's API. Securing
+  against the hardware could lower rates in theory, but needs collateral
+  repossession/sale processes for a box in someone's home. Undecided.
+- Disbursement flow: the loan disburses to the borrower's Column bank account,
+  funds then leave via ACH/wire — so the borrower pays JaD, not Column paying
+  JaD directly. Checkout design must follow that.
+- Who is the first financed customer (not Loke — see §2), and where do they come from?
 - Funding split: does Column retain, does JaD buy, does a third party buy?
   Reserve size, credit-risk split, programme economics — all undecided.
 - What compliance programme does JaD operate, vs what Column covers?

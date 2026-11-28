@@ -11,10 +11,16 @@ file stays the live list.
   KYC/KYB, Card Programs full text are snippet-only (upstream 429 near the end);
   list-endpoint paths and PATCH loan path unverified against OpenAPI spec;
   errors/rate limits/idempotency only third-party claims.
-- [ ] Decide first financed thing: device / subscription / setup / all three.
-- [ ] Decide first customer segment and price range / term.
-- [ ] Scaffold on vivo (`~/notabank`) and verify it on vivo itself.
-- [ ] Public repo created, MIT license, README live, first push verified.
+- [ ] Product: define the three packages + BYOB + open-source option — what's in
+  each box, what JaD sets up, what support is included, all-in price per tier.
+  Confirm the high-end vendor (Asus unconfirmed — see SOURCE_OF_TRUTH §2).
+- [ ] Product: Loke's own build as customer #1 — dogfood the high-end package,
+  paid for outright, not financed through the programme.
+- [ ] Decide first financed customer segment (not Loke) and price range / term.
+- [ ] Decide secured vs unsecured for the hardware loans.
+- [x] Scaffold on vivo (`~/notabank`) and verify it on vivo itself.
+- [x] Public repo created, MIT license, README live, first push verified.
+  (https://github.com/loke-jad/notabank, commit daa67f0)
 
 ## Next — product
 
