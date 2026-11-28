@@ -1,0 +1,11 @@
+.env
+.env.*
+*.key
+*.pem
+*.p12
+credentials*.json
+tokens.json
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
