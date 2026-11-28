@@ -19,8 +19,18 @@ file stays the live list.
   homepage / debt-financing / KYC-KYB re-read in full. Secured-loan flag:
   spec's secured model is bank-account collateral, not physical hardware —
   ask Column before assuming hardware-secured works.
-- [ ] Sync the §10 addendum to vivo (`~/notabank`) + push to the public repo.
-  Local copy only until then.
+- [x] Sync the §10 addendum to vivo (`~/notabank`) + push to the public repo.
+  Done: §10 went out in commit cc38176 (GitHub file size 75205 matches local
+  exactly, verified 2026-11-28 14:39) and in the v5 vivo sync the same day.
+  Vivo re-check timed out 14:39 (vivo flaky/asleep — retry next time it answers).
+  The research file's closing line still says "local only" — stale, fix it when
+  §11 lands.
+- [ ] FINANCING BUILD (running 2026-11-28, per Loke): borrower flow
+  (`docs/borrower-flow.md`), diligence-pack inventory, compliance-programme
+  outline, programme economics, sandbox client skeleton (`src/column-sandbox/`,
+  dry-run only, no keys, no live calls), handoff note for Grok
+  (`docs/handoff-to-grok.md`), and §11 closing the remaining §10.7 gaps
+  (rate limits, Documents endpoints, card-programs full text).
 - [ ] Product: define the three packages + BYOB + open-source option — what's in
   each box, what JaD sets up, what support is included, all-in price per tier.
   Ultra tier is a placeholder only (made-up $15k / one-week numbers, 2026-11-28)
@@ -40,6 +50,7 @@ file stays the live list.
 
 - [ ] Sketch the borrower flow end to end: apply → ID/KYC → credit → decision →
   disbursement → monthly payments → payoff. No code, just the flow.
+  (In progress as `docs/borrower-flow.md` — see FINANCING BUILD above.)
 - [ ] List every vendor the loan lifecycle needs: KYC, credit bureau, payments/ACH,
   servicing, collections, disclosures. (Column diligence asks for this list.)
 - [ ] Draft underwriting principles: who qualifies, who doesn't, and why.
@@ -50,15 +61,20 @@ file stays the live list.
 ## Next — business / legal
 
 - [ ] Diligence pack inventory: what JaD already has vs what Column's list asks for.
+  (In progress as `docs/diligence-pack-inventory.md`.)
 - [ ] Compliance-programme answer: what JaD operates vs what Column covers.
+  (In progress as `docs/compliance-programme-outline.md`.)
 - [ ] State-specific legal advice before taking any application or negotiating terms.
 - [ ] Programme economics: funding split, reserve, credit-risk split, who services.
+  (In progress as `docs/programme-economics.md`.)
 - [ ] Distribution: where do the first customers come from? (Column expects an audience.)
 
 ## Later — only after programme approval
 
 - [ ] Sandbox integration (test_ keys, no real money, no real applicants).
-- [ ] Production go-live checklist from Column's Going Live guide.
+  Skeleton code (`src/column-sandbox/`, dry-run only) is being built now; live
+  keys and any account creation still need Loke's explicit say-so.
+- [ ] Production go-live checklist from Column Bank's Going Live guide.
 - [ ] Servicing + collections plan, complaints handling, credit reporting.
 
 ## Never

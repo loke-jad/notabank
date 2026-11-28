@@ -9,7 +9,12 @@ gets updated to match.
 - **Notabank by JustaDestination.** Chosen by Loke, 2026-11-28.
 - Owner: JustaDestination LLC (JaD LLC).
 - "Not a bank" is the point: JaD is not a bank and does not pretend to be one.
-  Column N.A. is the bank.
+  Column Bank is the bank.
+- **Naming rule (Loke, 2026-11-28):** always refer to the bank as "Column Bank"
+  in project writing, to avoid any unfortunate misunderstandings. Its legal
+  name is Column National Association (Column N.A.) — use that only where a
+  legal name is required, and say so. Older research quotes keep the name as
+  the source wrote it.
 
 ## 2. Goal
 
@@ -135,6 +140,19 @@ From the Loan Origination / Going Live docs (full detail in research file):
   all negotiated, none with published pricing/minimums/timeline). Gaps in its
   §9: some pages snippet-only after an upstream 429; some endpoint paths and
   error/rate-limit docs unverified — verify against the OpenAPI spec before coding.
+- 2026-11-28: Grok check-in (Dexa, via pushya): Grok Bot (zee) — the Grok
+  desktop app — is running on pushya since 11:27, and Grok CLI processes are
+  running too. But there is NO business-plan file and NO Notabank work on
+  pushya's disk yet; the jad-rag "business plan" hits are just example RAG
+  queries. Ardra (Grok's seat host) refused Dexa's key. So the business-plan
+  side lives in Grok Bot's app session for now, not in files Dexa can read.
+  Dexa left a handoff note for Grok in `docs/handoff-to-grok.md` with what
+  the financing side needs from the business plan.
+- 2026-11-28: Financing-side build commissioned (Loke): borrower flow,
+  diligence-pack inventory, compliance-programme outline, programme economics,
+  sandbox client skeleton (dry-run only, no keys, no live calls, no accounts),
+  §11 gap closure. No contact with Column Bank, no form submitted, no accounts
+  created — all still need Loke's explicit say-so.
 
 ## 7. Open questions
 
