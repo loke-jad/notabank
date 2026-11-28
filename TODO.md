@@ -25,12 +25,15 @@ file stays the live list.
   Vivo re-check timed out 14:39 (vivo flaky/asleep — retry next time it answers).
   The research file's closing line still says "local only" — stale, fix it when
   §11 lands.
-- [ ] FINANCING BUILD (running 2026-11-28, per Loke): borrower flow
+- [x] FINANCING BUILD (done 2026-11-28, per Loke): borrower flow
   (`docs/borrower-flow.md`), diligence-pack inventory, compliance-programme
   outline, programme economics, sandbox client skeleton (`src/column-sandbox/`,
-  dry-run only, no keys, no live calls), handoff note for Grok
-  (`docs/handoff-to-grok.md`), and §11 closing the remaining §10.7 gaps
-  (rate limits, Documents endpoints, card-programs full text).
+  dry-run only, no keys, no live calls — dry-run verified with Bun 1.4.4),
+  handoff note for Grok (`docs/handoff-to-grok.md`), and §12 closing the
+  remaining §10.7 gaps (rate limits confirmed undocumented in the spec,
+  Documents endpoints enumerated, card-programs guide read in full). Still
+  open: API behaviour under load, webhook event count, direct FDIC query,
+  live Column Bank contact (none — no form submitted, no accounts created).
 - [ ] Product: define the three packages + BYOB + open-source option — what's in
   each box, what JaD sets up, what support is included, all-in price per tier.
   Ultra tier is a placeholder only (made-up $15k / one-week numbers, 2026-11-28)

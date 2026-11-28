@@ -904,9 +904,184 @@ one needs a Column question:
 ---
 
 *End of research + verification addendum (§10, 2026-11-28 18:07–18:12 UTC).
-Next step for the project (not done here): resolve the remaining §10.7
-items (rate limits, Documents endpoints, card-programs full text) and a
-live Column contact, then fill the §8 checklist in order. Do not submit
-the contact form or create accounts until Loke says so. The addendum
-lives in the local copy only until synced to vivo and the public repo —
-see TODO.*
+§10.7 items are now resolved in §12 below. Synced to vivo and the public
+repo in commit cc38176. Do not submit the contact form or create accounts
+until Loke says so.*
+
+## 12. Verification addendum 2 — 2026-11-28
+
+Added after §10, closing the remaining §10.7 gaps: rate limits, Documents
+endpoints, card-programs full text. (Numbered §12 because §11 is already
+Sources.) Sources: the live OpenAPI spec at
+https://docs.column.com/openapi.json, re-fetched 2026-11-28, and
+https://docs.column.com/guides/card-programs, read in full 2026-11-28
+22:41 UTC. Nothing here submits the contact form, creates an account, or
+calls the API. The bank is Column Bank (legal name Column National
+Association, Column N.A.) — that name is used throughout this addendum.
+
+### 12.1 OpenAPI spec — re-read
+
+Spec re-fetched 2026-11-28: OpenAPI 3.0.3, `info.version` still **1.4**,
+server `https://api.column.com/`, auth BasicAuth. **203 paths, 255
+operations** as fetched (1,222,266 bytes). No version change since §10.
+
+### 12.2 Rate limits — closed as confirmed-absent, not as documented
+
+Full-text search of the re-fetched spec, 2026-11-28:
+
+- Occurrences of `429`: **0**. No endpoint lists a 429 response.
+- Occurrences of "rate limit" (case-insensitive): **0**.
+- Occurrences of "throttl" (case-insensitive): **0**.
+- Every endpoint lists only `200` / `400` / `401` / `404`, all errors
+  `#/components/responses/ErrorResponse` = `{code: integer, message:
+  string, type: string}` (see §10.4).
+
+So Column Bank's own spec and docs document **no** rate limit and **no**
+429 behaviour at all. This closes the §10.7 gap in the only way the
+evidence allows: the limit is undocumented, not merely unverified.
+Consequences for the build:
+
+- Do not write retry/backoff logic that assumes a documented 429, a
+  `Retry-After` header, or a published requests-per-second cap. None
+  exists in Column Bank's own material.
+- The 429s hit during the first sweep were on **docs.column.com** (the
+  documentation website), not on `api.column.com`. Website rate-limiting
+  says nothing about API rate-limiting.
+- What the API actually does under load is still unknown. It needs a
+  Column Bank answer, or sandbox observation — observe what happens in
+  sandbox under burst traffic before deciding retry policy. Record the
+  observation in the sandbox client notes when it exists; do not invent
+  a limit.
+- `Idempotency-Key` is present on 29 POST operations in the spec
+  (counted 2026-11-28). It is the documented protection against
+  double-sends; use it on every money-moving call.
+
+### 12.3 Documents API — closed, verified against the spec
+
+The spec contains a Documents section. Endpoints, read in the spec
+2026-11-28:
+
+| Method + path | Operation | Notes |
+|---|---|---|
+| `GET /documents` | `Documents_ListDocuments` | Filters: `created.gt/gte/lt/lte`, `description`, `ending_before`, `file_name`, `limit`, `starting_after`, `tag`, `type`. Responses 200/400/401/404. |
+| `POST /documents` | `Documents_UploadRegularDocument` | `Idempotency-Key` header. `Content-Type: multipart/form-data` — file plus metadata. `type` cannot be `card_dispute_evidence` (that goes to the card-dispute endpoint below). Responses 200/400/401/404. |
+| `GET /documents/{document_id}` | `Documents_GetDocument` | Retrieves details of an existing document. Responses 200/400/401/404. |
+| `POST /issuing/card-disputes/documents` | `Cards_UploadCardDisputeDocument` | `Idempotency-Key`. Card dispute evidence only. |
+| `GET /issuing/card-disputes/documents/{document_id}` | `Cards_GetCardDisputeDocument` | Optional `content_disposition` param. |
+
+Document object (spec schema `Document`, required fields):
+`id`, `created_at`, `updated_at`, `type`, `description`, `tag`, `size`,
+`checksum`, `url`.
+
+Docs page https://docs.column.com/api/documents/ (read 2026-11-28)
+confirms the object in Column Bank's own words: "A pointer to documents
+created or stored on Column Bank — either KYC/KYB uploads or Column
+Bank-generated reports." (Wording adjusted to the project's naming
+rule; the docs page says "Column" in both places.)
+
+Relevance to Notabank: this is the endpoint family for KYC/KYB evidence
+uploads (identity documents submitted as part of entity verification)
+and for retrieving Column Bank-generated reports (statements, settlement
+reports — see §6.4 Reporting). The borrower flow (docs/borrower-flow.md)
+uses it at the ID-verification step; the diligence pack
+(docs/diligence-pack-inventory.md) needs a document-retention answer
+for it.
+
+### 12.4 Card-programs guide — closed, read in full
+
+Source: https://docs.column.com/guides/card-programs, read in full
+2026-11-28 22:41 UTC (192 lines as fetched). What it says, in substance:
+
+- Column Bank acts as BIN sponsor and optionally issuer processor, on
+  Visa, Mastercard and Discover. Column Bank owns the BIN; the partner
+  operates as an agent of the bank under a Program Management Agreement.
+- For credit/charge cards, Column Bank originates the credit and the
+  receivables sit on loans — one loan object per consumer/business
+  entity, same lending objects as §7.1.
+- Program manager responsibilities: integrate to approve/decline
+  authorisations (Visa 10-second standard, some processors 2 seconds);
+  bears programme losses including network fees and fraud.
+- Compliance list mirrors the lending guides: KYB, Electronic
+  Communications Agreement, Deposit Account Agreement, BSA/AML + CIP +
+  OFAC (Column Bank can help draft the policies), customer
+  application/onboarding overview, proposed Terms of Use, rewards terms,
+  ACH risk validation, Data Safeguarding Checklist + Privacy Policy,
+  governmental issues/litigation disclosure, marketing guidelines and
+  reviews, vendor management policy + vendor list, fraud monitoring /
+  complaints / disputes process, card production/fulfilment, customer
+  support, consumer bank account policies (Truth in Savings, EFTA,
+  Expedited Funds Availability, Error Resolution), periodic statements
+  and dispute intake.
+- Financial due diligence for a reduced programme reserve: company
+  overview, compliance team overview, most recent financial statements,
+  all on/off balance sheet liabilities.
+- Timeline: custom cards typically **90–120 days** inclusive of card
+  design, settlement structuring, BIN implementation and activations.
+  This is a **card** timeline, not a lending timeline — do not quote it
+  as the timeline for a lending programme. No lending-programme timeline
+  is published anywhere.
+- Implementation: root entity KYC/KYB, Program Reserve + Overdraft
+  Reserve (automatic), settlement account, one entity + bank account per
+  customer, one loan object per customer (credit only). Flow of funds
+  differs debit vs credit; for credit, a loan payment is made by
+  issuing an ACH debit from the user's bank account, then paying the
+  loan from that account once the debit settles — the same pattern the
+  borrower flow uses for instalment payments.
+
+Relevance to Notabank: Notabank does not need a card programme. The
+guide is useful as the parallel programme template — the same PMA,
+the same compliance family, the same reserve mechanics — and as a
+second source for the reserve and flow-of-funds rules. Nothing in it
+changes the lending findings in §4–§5.
+
+### 12.5 OCC charter / FDIC certificate — upgraded, still not directly queried
+
+FDIC certificate **58224** and OCC charter **24626** are now corroborated
+across multiple independent sources that cite FDIC BankFind Suite records
+directly (checked 2026-11-28):
+
+- Wikipedia, "Column N.A.", footnotes: "FDIC certificate 58224; OCC
+  charter 24626", citing "Column National Association – Certificate
+  #58224", FDIC BankFind Suite.
+- wiki.private.law, quoting the FDIC BankFind Institutions API record
+  verbatim: `58224, "CHRTAGNT":"OCC", "ID":"58224", "NAME":"Column
+  National Association", "REGAGNT":"OCC"`, record checked 2026-11-13.
+- bankregreports.com / visbanking.com call-report pages: FDIC
+  certificate 58224, OCC-supervised, Fed member, District 12
+  (San Francisco).
+
+What is still not done: no direct query of the FDIC BankFind API was
+made in this addendum, so this is corroboration, not a first-hand
+regulator check. Before citing the numbers in any formal document,
+query FDIC BankFind directly. One discrepancy to note and not smooth
+over: several sources say the main office of record moved from Chico,
+CA to Salt Lake City, UT in June 2026 (Chico remains a branch), while
+Column Bank's public positioning still says HQ San Francisco. The
+legal-entity numbers are unaffected; the "headquarters" wording is
+not settled — use "Column Bank (Column N.A.)" without a city claim
+until checked.
+
+### 12.6 What is still open after this addendum
+
+- What the API does under load (rate limits / 429) — undocumented in
+  Column Bank's own spec and docs (§12.2). Needs a Column Bank answer
+  or sandbox observation.
+- The "175 webhook event types" and "306 docs pages" counts — still
+  third-party counts (peterlohmann.com / supergood.ai, Nov 2026), not
+  re-counted from Column Bank directly. The spec itself contains no
+  webhook-event enum (checked 2026-11-28); the Events API
+  ("List all webhook events") is the authoritative list — pull it
+  before building webhook handling. For scale only: the spec as
+  fetched has 203 paths / 255 operations, a different metric.
+- Direct FDIC BankFind API query for certificate 58224 / charter
+  24626 (§12.5).
+- A live Column Bank contact — still none. Do not submit the contact
+  form or create accounts until Loke says so.
+
+---
+
+*End of verification addendum 2 (§12, 2026-11-28). §10.7 items closed:
+rate limits (confirmed undocumented in Column Bank's own spec),
+Documents endpoints (enumerated from the spec), card-programs full
+text (read in full). Still open: API behaviour under load, webhook
+event count, direct FDIC query, live Column Bank contact.*
